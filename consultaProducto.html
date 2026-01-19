@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consulta de producto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css" type="text/css">
+
+  <style>
+    .error-campo { color: black; font-size: 0.85rem; margin-left: 6px; }
+  </style>
+
+  <script>
+    function validarConsulta() {
+      document.getElementById("errorCodigo").textContent = "";
+
+      const codigo = document.getElementById("codigo").value.trim();
+      let hayErrores = false;
+
+      if (codigo === "") {
+        document.getElementById("errorCodigo").textContent = "Ingresa un código";
+        hayErrores = true;
+      } else if (!/^[0-9]+$/.test(codigo)) {
+        document.getElementById("errorCodigo").textContent = "El código debe ser numérico (solo números)";
+        hayErrores = true;
+      }
+
+      return !hayErrores;
+    }
+  </script>
+</head>
+
+<body>
+  <h1>Consulta de producto</h1>
+
+  <main>
+    <!-- GET para que se vea el código en la URL y sea fácil probar -->
+    <form action="consultaProducto.jsp" method="get" onsubmit="return validarConsulta();">
+      <fieldset>
+        <legend>Buscar por código</legend>
+
+        <p>
+          <label for="codigo">Código:</label>
+          <input type="text" id="codigo" name="codigo" placeholder="Ej. 101">
+          <span id="errorCodigo" class="error-campo"></span>
+        </p>
+
+        <button type="submit">Consultar</button>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
